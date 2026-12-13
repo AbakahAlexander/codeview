@@ -6,43 +6,38 @@ Point it at a project, open from entry points, follow call sites and definitions
 
 No cloud. No AI. No IDE required.
 
+![Codeview showing expanded callers and callees, with the call to _index_go highlighted above its definition](docs/assets/codeview.png)
+
 **Docs:** [abakahalexander.github.io/codeview](https://abakahalexander.github.io/codeview/)
 
-## Install
+## Quick start
+
+Install Python 3.10+, Git, `pipx`, and the [tools for your language](docs/install.md). Codeview uses `npm` to fetch Python and JS/TS indexers. For C/C++ on Windows, start Docker Desktop first.
+
+In your project directory, install and start Codeview.
 
 ```bash
 pipx install 'git+https://github.com/AbakahAlexander/codeview.git'
+codeview serve .
 ```
 
-Requires Python 3.10+, `git`, and a language toolchain for indexing (Node for JS/TS, JDK for Java, … — see docs). Private git URLs work via your local git credentials.
+Open <http://127.0.0.1:8765>. Codeview reuses an up-to-date index or builds one in the background. Start at an entry point or search for a symbol. Click `+` to expand callers and callees, then select a call to see the call site and definition.
 
-On Windows, C/C++ indexing needs Docker Desktop (running). Install and start it with:
+To explore a remote repository, pass its URL. Codeview uses your Git credentials for private repositories.
 
 ```bash
-winget install -e --id Docker.DockerDesktop
-docker desktop start
+codeview serve https://github.com/OWNER/REPO
 ```
 
-Other languages on Windows do not need Docker.
+## Upgrade
 
-## Use
-
-Always purge before reinstalling so you never hit a stale local index:
+Stop Codeview and clear stale indexes before reinstalling. **`codeview doctor --purge` deletes all data in `~/.codeview/`**, including indexes, caches, and downloaded tools.
 
 ```bash
 codeview doctor --purge
 pipx uninstall codeview
 pipx install 'git+https://github.com/AbakahAlexander/codeview.git'
-codeview serve .
-# or
-codeview serve https://github.com/OWNER/REPO
 ```
-
-Open http://127.0.0.1:8765 — search, expand with `+`, click through source.
-
-The UI starts immediately. Entry points are listed first. If an up-to-date index exists, it opens instantly; otherwise Codeview builds one in the background.
-
-Indexes and tools live under `~/.codeview/`.
 
 ## Uninstall
 
